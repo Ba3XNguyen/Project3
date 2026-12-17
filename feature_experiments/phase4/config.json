@@ -1,0 +1,13 @@
+{
+  "seed": 42,
+  "threads": 2,
+  "device": "cpu",
+  "threshold": 0.5,
+  "log_loss_epsilon": 1e-7,
+  "selection_rule": "Validation AUC descending, then validation log loss ascending, then encoded feature count ascending, then run ID. Neural epoch: highest AUC, log loss ties. Patience uses min_delta.",
+  "xgboost": {"objective": "binary:logistic", "tree_method": "hist", "n_estimators": 300, "max_depth": 5, "learning_rate": 0.05, "min_child_weight": 5, "subsample": 0.9, "colsample_bytree": 0.9, "reg_lambda": 1.0, "patience": 25},
+  "mlp": {"hidden": [64, 32], "dropout": 0.1, "batch_size": 1024, "lr": 0.001, "epochs": 20, "patience": 3, "min_delta": 0.0005},
+  "dkvmn": {"dim_s": 32, "size_m": 20, "dropout": 0.1, "context": 0, "batch_size": 32, "max_batch_tokens": 2048, "lr": 0.001, "epochs": 10, "patience": 3, "min_delta": 0.0005},
+  "sakt": {"emb_size": 32, "num_attn_heads": 4, "num_en": 1, "dropout": 0.1, "context": 64, "overlap": 16, "batch_size": 32, "max_batch_tokens": 2048, "lr": 0.001, "epochs": 10, "patience": 3, "min_delta": 0.0005},
+  "akt": {"d_model": 32, "n_blocks": 1, "num_attn_heads": 4, "d_ff": 64, "final_fc_dim": 128, "n_pid": 0, "dropout": 0.1, "context": 64, "overlap": 16, "batch_size": 32, "max_batch_tokens": 2048, "lr": 0.001, "epochs": 8, "patience": 3, "min_delta": 0.0005}
+}

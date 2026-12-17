@@ -1,0 +1,11 @@
+{
+  "threads": 2,
+  "non_skill_seed": 42,
+  "skill_seed_plan": {"mlp": ["EXP02", "EXP05"], "xgboost": ["EXP05"]},
+  "skill_extra_seeds": [43, 44],
+  "skill_test_plan": {"mlp": ["EXP05"], "xgboost": ["EXP05"]},
+  "bootstrap_replicates": 1000,
+  "bootstrap_seed": 42,
+  "calibration_bins": 10,
+  "selection_rule": "Highest validation ROC-AUC, then lowest validation Log Loss, then fewer encoded columns, then experiment ID. Skill Builder seeds are prespecified and never ranked by test."
+}

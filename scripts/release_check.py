@@ -11,9 +11,12 @@ def main():
         p=ROOT/rel
         if p.is_symlink(): failures.append([rel,'symlink'])
         if rel not in {'data/README.md','results/README.md'} and any(x in blocked or x=='.git' for x in p.relative_to(ROOT).parts): failures.append([rel,'private/generated path'])
-        if p.suffix in {'.ckpt','.pt','.pth','.pkl','.key','.pem','.pdf','.zip'}: failures.append([rel,'excluded artifact type'])
+        if p.suffix in {'.ckpt','.pt','.pth','.pkl','.key','.pem','.pdf','.zip'} and rel != 'docs/ket_qua/BAO_CAO_THUC_NGHIEM.pdf': failures.append([rel,'excluded artifact type'])
         size=p.stat().st_size;sizes.append((size,rel))
         if size>2_000_000: failures.append([rel,'unexpected large file'])
+        if rel == 'docs/ket_qua/BAO_CAO_THUC_NGHIEM.pdf':
+            if not p.read_bytes().startswith(b'%PDF-'): failures.append([rel,'invalid PDF header'])
+            continue
         try: text=p.read_text(encoding='utf-8-sig')
         except UnicodeError: failures.append([rel,'unexpected binary']);continue
         # Print only path/type of any finding, never matched token.

@@ -1,0 +1,40 @@
+﻿Trường,Tên,Mục đích,Tình trạng daotao.ai
+learner_id,Mã người học ,Nhóm lịch sử người học và chia tập theo người học,Có
+interaction_order,Thứ tự tương tác,Thứ tự quan sát của người học,Có thể tính thứ tự quan sát từ log; cần xác minh độ đầy đủ
+skill_id,Kỹ năng,Gắn câu hỏi với kỹ năng,Cần mapping được duyệt
+correct,Kết quả đúng/sai,Nhãn chấm từng lần nộp,Cần kết quả chấm theo lượt
+source,Nguồn dữ liệu,Phân biệt nguồn,Có thể tạo
+input_id,Mã input,Liên kết nội dung câu hỏi,Có trong activity
+question_id,Mã câu hỏi,Định danh câu hỏi ổn định,Cần catalog và mapping
+attempt_id,Mã lần nộp,Nối lần nộp với kết quả chấm,Cần bổ sung
+timestamp,Thời điểm tương tác,Xác định thứ tự,"Có, chưa xác minh múi giờ"
+course_id,Mã khóa học,Phân định phạm vi,Có thể trích từ URL
+prediction_at,Thời điểm dự đoán,Xác định mốc trước khi người học trả lời,Cần xác định hoặc ghi nhận
+graded_at,Thời điểm có kết quả chấm,Xác định thời điểm chấm; cần xác minh thời điểm phản hồi có thể sử dụng,Cần bổ sung hoặc xác minh
+grading_status,Trạng thái chấm,"Phân biệt đã chấm, đang chờ hoặc lỗi",Cần bổ sung hoặc xác minh
+content_version,Phiên bản nội dung,"Nối input, câu hỏi và skill theo đúng phiên bản",Cần catalog và xác minh
+attempt_count,Số lần thử,Lịch sử số lần thử theo định nghĩa nguồn,Cần bổ sung và xác minh
+response_time_ms,Thời gian phản hồi,"Thời lượng phản hồi đầu tiên, mili giây",Cần đo trực tiếp
+hint_count,Số gợi ý đã dùng,Lịch sử sử dụng gợi ý,Cần bổ sung
+normalized_score,Điểm chuẩn hóa,Tỷ lệ score / max_score khi hợp lệ,Tính khi có điểm và điểm tối đa
+prior_skill_attempts,Số tương tác trước theo skill,Đếm lịch sử theo kỹ năng,Cần skill và lịch sử hợp lệ
+prior_skill_accuracy,Tỷ lệ đúng trước theo skill,Tỷ lệ đúng trước theo skill; tương ứng prior_skill_correct_rate trong thực nghiệm,Cần skill và nhãn quá khứ
+prior_accuracy,Tỷ lệ đúng trước đó,Tỷ lệ đúng trước của người học; tương ứng prior_correct_rate trong thực nghiệm,Cần nhãn quá khứ
+target_skill_idx,Mã skill dùng cho mô hình,Chuyển skill của câu dự đoán thành chỉ số theo mapping học từ tập train,Cần skill và mapping từ train
+prior_interaction_count,Số tương tác trước đó,Đếm các tương tác hợp lệ trước lượt dự đoán,Cần lịch sử tương tác hợp lệ
+recent_correct_rate,Tỷ lệ đúng gần đây,Tỷ lệ đúng trong tối đa 5 tương tác trước gần nhất,Cần nhãn đúng/sai theo lượt
+previous_correct,Kết quả lượt trước,Nhãn đúng/sai của tương tác ngay trước,Cần nhãn đúng/sai theo lượt
+previous_attempt_count,Số lần thử ở lượt trước,Lấy số lần thử của tương tác ngay trước,Cần attempt_count theo đúng định nghĩa
+prior_mean_attempt_count,Số lần thử trung bình,Trung bình số lần thử hợp lệ của các tương tác trước,Cần attempt_count theo đúng định nghĩa
+previous_hint_count,Số gợi ý ở lượt trước,Lấy số gợi ý đã dùng của tương tác ngay trước,Cần hint_count theo lượt
+prior_mean_hint_count,Số gợi ý trung bình,Trung bình số gợi ý đã dùng ở các tương tác trước,Cần hint_count theo lượt
+prior_hint_usage_rate,Tỷ lệ dùng gợi ý,Tỷ lệ tương tác trước có dùng ít nhất một gợi ý,Cần hint_count theo lượt
+previous_response_time_ms,Thời gian phản hồi lượt trước,Lấy thời gian phản hồi đầu tiên ở tương tác ngay trước,Cần thời lượng đo trực tiếp
+prior_mean_response_time_ms,Thời gian phản hồi trung bình,Trung bình thời gian phản hồi hợp lệ ở các tương tác trước,Cần thời lượng đo trực tiếp
+các cờ _missing,Đánh dấu dữ liệu thiếu,"Mỗi feature có thể thiếu được kèm cờ 1 khi thiếu, 0 khi có; gồm 11 cờ trong EXP05",Tính khi tạo feature
+selected_answer,Đáp án đã chọn,Ghi nhận lựa chọn sau khi nộp,Có token lựa chọn
+assignment_id,Mã bài tập,Liên kết bài tập,Cần xác minh catalog
+hint_total,Số gợi ý có thể dùng,Thông tin nội dung,Cần catalog
+answer_type,Loại câu trả lời,Thông tin loại câu hỏi,Cần catalog
+score,Điểm theo lượt,Bằng chứng kết quả chấm,Cần điểm đúng cấp lần nộp
+max_score,Điểm tối đa theo câu,Cơ sở đối chiếu điểm,Cần rubric đúng cấp

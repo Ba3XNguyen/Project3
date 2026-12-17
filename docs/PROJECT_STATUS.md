@@ -1,11 +1,8 @@
-# Trạng thái project
+# Trạng thái dự án
 
-Ngày chuẩn hóa repo: 17/11/2026.
+- Hai tập ASSISTments Skill Builder và Non-Skill Builder đã được xử lý và đánh giá riêng. Kết quả từ baseline đến MLP, cùng DKVMN, SAKT và AKT trên Skill Builder, nằm trong [bảng tổng hợp Phase 5](ket_qua/KET_QUA_PHASE5.md).
+- Feature F1–F5 và các thí nghiệm EXP01–EXP05 nằm trong [feature_experiments](../feature_experiments/README.md). Source nghiên cứu mới được đưa vào repo. Chưa xác nhận khả năng tái lập Phase 5 từ bản clone sạch vì runner cần các artifact lịch sử riêng.
+- Dữ liệu daotao.ai đã được kiểm kê và thiết kế schema. Export hiện có thiếu nhãn đúng/sai theo lần nộp và ánh xạ câu hỏi–skill đã xác minh. Chưa train mô hình trên nguồn này.
+- Dashboard DKT đọc artifact đã tạo. Bản clone cần khôi phục artifact riêng để hiển thị kết quả benchmark.
 
-- Đã có benchmark ASSIST2009 Skill/Non-Skill: baseline tần suất, corrected BKT và DKT-LSTM ba seed. Metric tổng hợp ở EXPERIMENT_RESULTS.md.
-- Checkpoint demo từng được kiểm chứng toàn bộ test ngày 12/11/2026 trên Windows: 32.563/46.464 target, max ΔP=0 ở hai run được chọn. Đây là kiểm chứng lịch sử trong project riêng, không phải benchmark chạy lại khi đóng gói.
-- Dashboard ba trang Performance/Replay/Skill Analysis; không gọi P(correct) là mastery thực tế.
-- Audit daotao ngày 16/11: 131 submission, 2 learner, chưa có skill/correct theo attempt, 0 event KT đủ điều kiện.
-- Repo staging giữ source, config và thống kê tổng hợp; không mang theo dữ liệu học viên hoặc checkpoint. Kết quả kiểm thử bản staging được ghi riêng trong VALIDATION.md.
-
-Chưa hoàn thành: tiếp cận nguồn grade theo attempt của daotao, question/skill crosswalk, thêm learner, pilot miền đích, đánh giá can thiệp học tập. Không gọi repo là LMS tích hợp production.
+Công việc tiếp theo gồm xác minh dữ liệu chấm và mapping skill của daotao.ai, bổ sung learner, kiểm tra môi trường trên máy thành viên khác và cải thiện khả năng tái lập các thực nghiệm mới.

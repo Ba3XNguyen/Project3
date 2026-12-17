@@ -1,0 +1,8 @@
+# Additional libraries for the historical feature experiments.
+# Stored Phase 4 used Python 3.12, NumPy 1.26.4, pandas 2.2.3,
+# scikit-learn 1.5.2, PyTorch 2.5.1, matplotlib 3.9.2, XGBoost CPU 2.1.4.
+-r requirements.txt
+scipy>=1.13,<2
+joblib>=1.4,<2
+matplotlib>=3.9,<4
+xgboost>=2.1,<3

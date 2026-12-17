@@ -1,0 +1,346 @@
+{
+  "label": "correct",
+  "metadata_only": [
+    "event_id",
+    "user_id",
+    "order_id"
+  ],
+  "groups": {
+    "F1": [
+      "target_skill_idx"
+    ],
+    "F2": [
+      "prior_interaction_count",
+      "prior_correct_rate",
+      "prior_correct_rate_missing",
+      "prior_skill_attempts",
+      "prior_skill_correct_rate",
+      "prior_skill_correct_rate_missing",
+      "recent_correct_rate",
+      "recent_correct_rate_missing",
+      "previous_correct",
+      "previous_correct_missing"
+    ],
+    "F3": [
+      "previous_attempt_count",
+      "previous_attempt_count_missing",
+      "prior_mean_attempt_count",
+      "prior_mean_attempt_count_missing"
+    ],
+    "F4": [
+      "previous_hint_count",
+      "previous_hint_count_missing",
+      "prior_mean_hint_count",
+      "prior_mean_hint_count_missing",
+      "prior_hint_usage_rate",
+      "prior_hint_usage_rate_missing"
+    ],
+    "F5": [
+      "previous_response_time_ms",
+      "previous_response_time_ms_missing",
+      "prior_mean_response_time_ms",
+      "prior_mean_response_time_ms_missing"
+    ]
+  },
+  "skill_encoding": "fixed one-hot train catalog; handle_unknown=error at model matrix boundary",
+  "experiments": {
+    "EXP01": {
+      "groups": [
+        "F1"
+      ],
+      "predictors": [
+        "target_skill_idx"
+      ],
+      "stored_feature_count": 1,
+      "encoded_feature_count": 101,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP02": {
+      "groups": [
+        "F1",
+        "F2"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing"
+      ],
+      "stored_feature_count": 11,
+      "encoded_feature_count": 111,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP03": {
+      "groups": [
+        "F1",
+        "F2",
+        "F3"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing"
+      ],
+      "stored_feature_count": 15,
+      "encoded_feature_count": 115,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP04": {
+      "groups": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing"
+      ],
+      "stored_feature_count": 21,
+      "encoded_feature_count": 121,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05": {
+      "groups": [
+        "F1",
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing",
+        "previous_response_time_ms",
+        "previous_response_time_ms_missing",
+        "prior_mean_response_time_ms",
+        "prior_mean_response_time_ms_missing"
+      ],
+      "stored_feature_count": 25,
+      "encoded_feature_count": 125,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05_without_F1": {
+      "groups": [
+        "F2",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "predictors": [
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing",
+        "previous_response_time_ms",
+        "previous_response_time_ms_missing",
+        "prior_mean_response_time_ms",
+        "prior_mean_response_time_ms_missing"
+      ],
+      "stored_feature_count": 24,
+      "encoded_feature_count": 24,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05_without_F2": {
+      "groups": [
+        "F1",
+        "F3",
+        "F4",
+        "F5"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing",
+        "previous_response_time_ms",
+        "previous_response_time_ms_missing",
+        "prior_mean_response_time_ms",
+        "prior_mean_response_time_ms_missing"
+      ],
+      "stored_feature_count": 15,
+      "encoded_feature_count": 115,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05_without_F3": {
+      "groups": [
+        "F1",
+        "F2",
+        "F4",
+        "F5"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing",
+        "previous_response_time_ms",
+        "previous_response_time_ms_missing",
+        "prior_mean_response_time_ms",
+        "prior_mean_response_time_ms_missing"
+      ],
+      "stored_feature_count": 21,
+      "encoded_feature_count": 121,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05_without_F4": {
+      "groups": [
+        "F1",
+        "F2",
+        "F3",
+        "F5"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_response_time_ms",
+        "previous_response_time_ms_missing",
+        "prior_mean_response_time_ms",
+        "prior_mean_response_time_ms_missing"
+      ],
+      "stored_feature_count": 19,
+      "encoded_feature_count": 119,
+      "split_policy": "Identical historical common target rows in each split"
+    },
+    "EXP05_without_F5": {
+      "groups": [
+        "F1",
+        "F2",
+        "F3",
+        "F4"
+      ],
+      "predictors": [
+        "target_skill_idx",
+        "prior_interaction_count",
+        "prior_correct_rate",
+        "prior_correct_rate_missing",
+        "prior_skill_attempts",
+        "prior_skill_correct_rate",
+        "prior_skill_correct_rate_missing",
+        "recent_correct_rate",
+        "recent_correct_rate_missing",
+        "previous_correct",
+        "previous_correct_missing",
+        "previous_attempt_count",
+        "previous_attempt_count_missing",
+        "prior_mean_attempt_count",
+        "prior_mean_attempt_count_missing",
+        "previous_hint_count",
+        "previous_hint_count_missing",
+        "prior_mean_hint_count",
+        "prior_mean_hint_count_missing",
+        "prior_hint_usage_rate",
+        "prior_hint_usage_rate_missing"
+      ],
+      "stored_feature_count": 21,
+      "encoded_feature_count": 121,
+      "split_policy": "Identical historical common target rows in each split"
+    }
+  }
+}

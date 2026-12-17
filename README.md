@@ -1,112 +1,60 @@
 # EduBrain LMS — Knowledge Tracing
 
-Project Đồ án 3: benchmark Baseline/BKT/DKT trên ASSISTments 2009–2010, dashboard replay và phân tích khả năng tích hợp daotao.ai. Kết quả nghiên cứu là lịch sử đã kiểm chứng; các smoke test chỉ xác nhận phần mềm chạy.
+Dự án nghiên cứu dự đoán kết quả trả lời ở tương tác tiếp theo. Nhóm dùng ASSISTments 2009–2010 để thử nghiệm mô hình, đồng thời thiết kế dữ liệu mục tiêu cho daotao.ai.
 
-## Project Structure (Cấu trúc dự án)
+## Bắt đầu từ đâu?
 
-```text
-EduBrain-LMS-GitHub/
-├── code/                 runtime/source subset pyBKT và DKT, kèm MIT licenses
-├── experiments/          pipeline và cấu hình thực nghiệm
-│   ├── assist2009_preparation/
-│   ├── assist2009_non_skill/
-│   ├── assist2009_robustness/
-│   └── assist2009_non_skill_training/
-├── scripts/              check_setup.py, train_dkt.py, evaluate.py, release_check.py
-├── kt_demo/              dashboard Streamlit, đọc artifact và kiểm chứng checkpoint
-├── data_integration/     canonical schema, ánh xạ trường, adapters và validation
-├── docs/                 hướng dẫn, trạng thái và kết quả nghiên cứu
-├── tests/                smoke.py và integration_smoke.py
-├── data/                 README; người dùng tự chuẩn bị dataset, raw bị Git bỏ qua
-├── results/              README; checkpoint/kết quả riêng bị Git bỏ qua
-├── presentation/         metric tổng hợp và checksum manifest lịch sử
-├── requirements.txt
-└── README.md
-```
-
-Cây trên liệt kê thư mục thực tế được chia sẻ; không liệt kê Git metadata, cache và thư mục kiểm thử riêng. `scripts/` cung cấp các lệnh hỗ trợ training/evaluation/setup/release; preprocessing được gọi trực tiếp từ `experiments/` hoặc `data_integration/`.
-
-`data_integration/` là pipeline **chuẩn hóa schema và đánh giá khả năng tích hợp**, đang phát triển cho tương lai. Đã có schema chung và bước đầu ánh xạ dữ liệu. **Chưa gộp ASSISTments với daotao.ai để huấn luyện DKT.** daotao.ai chưa đủ nhãn đúng/sai theo từng attempt và question-to-skill; **không được tuyên bố đã train DKT trên daotao.ai**. Xem [hướng dẫn integration](data_integration/README.md).
-
-| Trạng thái | Phạm vi |
+| Việc cần làm | Tài liệu hoặc thư mục |
 |---|---|
-| Đã hoàn thành | Benchmark ASSIST lịch sử, adapter hai cohort, dashboard và kiểm chứng checkpoint; schema integration và kiểm kê nguồn |
-| Đang phát triển | Integration theo nguồn, kiểm chứng ngữ nghĩa và thu thập grade/skill của daotao |
-| Chưa triển khai | Train DKT trên daotao, train chung hai nguồn, đánh giá tác động cá nhân hóa/LMS production |
+| Xem kết quả trên hai tập ASSISTments | [Báo cáo PDF](docs/ket_qua/BAO_CAO_THUC_NGHIEM.pdf) · [Kết quả Phase 5](docs/ket_qua/KET_QUA_PHASE5.md) |
+| Xem các trường dữ liệu hướng tới | [Bảng dataset mục tiêu](data_integration/BANG_DATASET_MUC_TIEU.csv) |
+| Xem đặc tả trường chi tiết | [Schema dữ liệu](data_integration/TARGET_DATASET_SCHEMA.csv) |
+| Hướng dẫn kiểm tra và tái lập | [Tái lập thực nghiệm](docs/RESEARCH_REPRODUCTION.md) |
+| Xem feature F1–F5 và các experiment | [Feature và thực nghiệm](feature_experiments/README.md) |
+| Chuẩn bị dataset từ CSV | [Dataset daotao.ai](dataset_design/README.md) |
+| Chạy preprocessing và DKT | [Chuẩn bị dữ liệu](data/README.md) và [artifact](docs/ARTIFACT_SETUP.md) |
+| Làm việc cùng nhau | [Hướng dẫn nhóm](docs/TEAM_WORKFLOW.md) |
 
-Workflow benchmark: **Dataset → Preprocessing → Training → Evaluation → Dashboard**. Integration là nhánh chuẩn hóa/kiểm kê riêng; output daotao hiện chưa đi vào Training.
+## Kết quả hiện tại
 
-## Quick Start
+Thử nghiệm dùng Skill Builder corrected và Non-Skill Builder, xử lý riêng và chia tập theo người học. Các phương pháp gồm baseline theo skill, BKT, DKT-LSTM, Logistic Regression, Random Forest, XGBoost và MLP. DKVMN, SAKT và AKT có kết quả trên Skill Builder.
 
-1. **Clone** repository private bằng URL nhóm đã tạo: `git clone https://github.com/OWNER/EduBrain-LMS.git`, sau đó `cd EduBrain-LMS`. OWNER là placeholder, chưa có repo được tạo trong nhiệm vụ này.
-2. **Tạo venv** theo hướng dẫn Ubuntu/Windows bên dưới.
-3. **Cài dependency:** `python -m pip install -r requirements.txt`; kiểm tra bằng `python scripts/check_setup.py`.
-4. **Smoke test:** `python tests/smoke.py` và `python tests/integration_smoke.py`. Fixture hư cấu chỉ kiểm tra phần mềm, không phải benchmark nghiên cứu thật.
-5. **Chuẩn bị dữ liệu riêng:** xem [data/README.md](data/README.md); chỉ cung cấp CSV của nguồn muốn chạy. Dataset/checkpoint không nằm trong Git.
-6. **Preprocessing → train → evaluate:** dùng các lệnh bên dưới. Training thật chỉ chạy sau bước chuẩn bị; không cần chạy benchmark lớn để kiểm tra setup.
-7. **Mở dashboard:** `python -m streamlit run kt_demo/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false`. Khi chưa khôi phục histories/predictions/training history riêng, dashboard chỉ báo thiếu artifact và hướng dẫn; không tạo dữ liệu thay thế.
+MLP EXP05 đạt validation AUC 0,762138 và test AUC 0,759150 trên Skill Builder. Trên Non-Skill Builder, validation AUC là 0,779110 và test AUC là 0,764931. Đây là kết quả đã lưu từ các lần chạy lịch sử trên ASSISTments. Các tập test đã được dùng trong các benchmark trước.
 
-## Cài đặt Ubuntu
+Với daotao.ai, dữ liệu đang có 131 lượt gửi quan sát từ 2 người học. Còn thiếu kết quả chấm gắn với từng lượt và ánh xạ câu hỏi–skill được xác minh. Hiện chưa huấn luyện các mô hình trên dữ liệu daotao.ai.
 
-Thay OWNER bằng tài khoản nhóm sau khi tự tạo repository. Không có remote được tạo tự động.
+## Cài đặt
 
-```bash
-git clone https://github.com/OWNER/EduBrain-LMS.git
-cd EduBrain-LMS
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install -r requirements.txt
-python scripts/check_setup.py
-```
+Dùng Python 3.11–3.13, tạo môi trường riêng rồi chạy từ thư mục gốc repo.
 
-Dùng Python 3.11–3.13. Có thể cần cài gói python3-venv của Ubuntu. Runtime DKT và pyBKT thuần Python đã có trong repo, không cần cài toàn bộ upstream hoặc C++ Eigen. Không thay implementation DKT.
+    python -m venv .venv
+    source .venv/bin/activate
+    python -m pip install -r requirements.txt
+    python scripts/check_setup.py
+    python tests/smoke.py
+    python tests/integration_smoke.py
 
-Windows PowerShell: thay bước tạo/kích hoạt bằng `py -3.13 -m venv .venv` và `.\.venv\Scripts\Activate.ps1`; nếu policy không cho activate, dùng `.\.venv\Scripts\python.exe` thay `python`. DKT CLI, preprocessing và dashboard hỗ trợ đường dẫn tương đối trên hai OS. Các BKT orchestration lịch sử vẫn dùng module Linux `resource`: chạy chúng trên Ubuntu, không tuyên bố đã kiểm thử BKT benchmark trên Windows.
+Trên Windows PowerShell, kích hoạt bằng .venv\Scripts\Activate.ps1. Smoke test dùng dữ liệu hư cấu để kiểm tra luồng phần mềm. Các stage nghiên cứu Phase 2–5 có phụ thuộc Linux và cần thêm python -m pip install -r requirements-research.txt.
 
-## Chuẩn bị dữ liệu, train và đánh giá
+## Dữ liệu và chạy thực nghiệm
 
-Đọc [ARTIFACT_SETUP](docs/ARTIFACT_SETUP.md) để lấy dữ liệu đúng quyền sử dụng và đặt đúng đường dẫn. Lệnh preprocessing không tải dữ liệu. Không dùng dữ liệu học viên trong commit.
+- Raw ASSISTments và dữ liệu daotao.ai được đặt riêng theo [data/README.md](data/README.md). Dữ liệu daotao.ai và các bảng theo người học chỉ trao đổi trong nhóm.
+- Pipeline BKT/DKT lịch sử và dashboard cần dữ liệu, kết quả hoặc checkpoint riêng tùy bước. [Hướng dẫn chuẩn bị artifact](docs/ARTIFACT_SETUP.md).
+- Source Phase 1–5 có trong feature_experiments/. Các runner lịch sử phụ thuộc checksum, checkpoint và kết quả từ các phase trước. [Hướng dẫn feature](feature_experiments/README.md).
+- Bảng dataset mục tiêu gồm trường nguồn và feature tính từ lịch sử. Dấu thiếu được ghi riêng, không suy nhãn đúng/sai từ điểm snapshot.
 
-```bash
-python experiments/assist2009_preparation/prepare.py
-python experiments/assist2009_non_skill/preprocess.py
-python scripts/train_dkt.py --data results/assist2009_phase2a --output results/my_skill_run --seed 42
-python scripts/evaluate.py results/my_skill_run/predictions_dkt_seed42_test.csv
-```
+Repo GitHub đã được cấu hình tại https://github.com/Ba3XNguyen/Project3. Dùng URL clone phù hợp với quyền truy cập của nhóm. Mỗi người có thể tạo nhánh cho việc mình làm và mô tả thay đổi trong pull request.
 
-Non-Skill: đổi `--data results/assist2009_non_skill`, seed 43 và một output mới. Wrapper tái dùng nguyên `run_dkt`, không yêu cầu phải train BKT trước. Đây là single-seed run mới; không tự thay metrics benchmark hoặc danh sách artifact dashboard. Source lịch sử dùng test trong mỗi epoch dù chọn checkpoint bằng validation; xem giới hạn trong docs/EXPERIMENT_RESULTS.md.
+## Cấu trúc
 
-Để tái chạy đúng stage lịch sử trên Ubuntu sau preprocessing (thời gian dài; không thuộc smoke test):
+    code/                  Các phần source pyBKT và pyKT được sử dụng
+    experiments/           Preprocessing và benchmark BKT/DKT lịch sử
+    feature_experiments/   Feature F1–F5 và mã nghiên cứu Phase 2–5
+    data_integration/      Schema, bảng trường và pipeline chuẩn hóa
+    dataset_design/        Chuẩn bị và kiểm tra dataset daotao.ai
+    docs/                  Kết quả và hướng dẫn
+    kt_demo/               Dashboard Streamlit
+    scripts/               Kiểm tra cài đặt, train DKT và đánh giá
+    tests/                 Smoke test dùng fixture hư cấu
 
-```bash
-python experiments/assist2009_robustness/bkt_isolated_stage.py
-python experiments/assist2009_robustness/dkt_stage.py
-python experiments/assist2009_non_skill_training/bkt_stage.py
-python experiments/assist2009_non_skill_training/dkt_stage.py
-```
-
-Chỉ chạy với output mới/chưa có artifact cần giữ. Stage lịch sử có thể ghi đè output mặc định; đặt `ASSIST2009_PHASE2C_OUTPUT` và `ASSIST2009_NON_SKILL_TRAINING_OUTPUT` tới thư mục mới khi cần. Không gọi combined `run_robustness.py` main (đã vô hiệu hóa vì BKT main cũ thiếu context); corrected BKT nằm trong `bkt_one.py`.
-
-## Dashboard
-
-```bash
-python -m streamlit run kt_demo/app.py --server.address 127.0.0.1 --browser.gatherUsageStats false
-```
-
-Mở localhost:8501. Sau khi phục hồi bộ artifact benchmark riêng theo ARTIFACT_SETUP:
-
-```bash
-python kt_demo/validate.py
-python kt_demo/test_dashboard.py
-```
-
-## Kiểm tra nhanh
-
-```bash
-python tests/smoke.py
-python scripts/release_check.py
-```
-
-Smoke sinh 80 dòng hoàn toàn hư cấu trong thư mục con duy nhất dưới `.test_artifacts/`, train đúng 1 epoch và kiểm tra checkpoint/metrics/dashboard. Không đưa metrics fixture vào báo cáo nghiên cứu. Mỗi lần chạy tạo output mới. `requirements-tested.txt` ghi phiên bản trực tiếp đã dùng, còn `requirements.txt` là khoảng phiên bản hỗ trợ cần kiểm thử khi nâng cấp.
-
-Xem [PROJECT_STATUS](docs/PROJECT_STATUS.md), [TEAM_WORKFLOW](docs/TEAM_WORKFLOW.md), [REPO_AUDIT](REPO_AUDIT.md) và [VALIDATION](docs/VALIDATION.md). Phần code nhóm chưa được gán giấy phép phát hành mới; xem LICENSE_POLICY.md. Không commit dữ liệu, secret, output theo learner. Repo chưa push và chưa tạo trên GitHub.
+Các source bên thứ ba giữ thông tin giấy phép trong code/. Chi tiết tại [THIRD_PARTY.md](THIRD_PARTY.md).

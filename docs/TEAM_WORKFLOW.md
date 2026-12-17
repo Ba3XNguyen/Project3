@@ -1,22 +1,15 @@
-# Làm việc nhóm hai thành viên
+# Làm việc cùng nhau
 
-`main` giữ code chạy được; mỗi nhiệm vụ dùng nhánh `feature/<ten>` hoặc `fix/<ten>`. Thành viên A phụ trách pipeline/model/evaluation, B phụ trách dashboard/data contracts; đổi vai review cho nhau. Chỉ merge sau review và smoke PASS.
+Mỗi thành viên clone repo và tạo môi trường Python riêng. Xem [README](../README.md) để cài đặt và kiểm tra phần mềm. Khi bắt đầu một việc, tạo nhánh từ main, lưu thay đổi trong nhánh đó và tạo pull request để người còn lại xem.
 
-```bash
-git switch -c feature/task-name
-# sửa code, kiểm thử
-git status --short
-git diff --check
-git add <file-code-cu-the>
-git diff --cached --stat
-python scripts/release_check.py
-git commit -m "Describe concrete change"
-```
+    git switch main
+    git pull
+    git switch -c feature/ten-cong-viec
+    git status
+    git add <cac-file-da-kiem-tra>
+    git commit -m "Mo ta thay doi"
+    git push -u origin feature/ten-cong-viec
 
-Sau khi chủ repo tự tạo GitHub repository và xác nhận danh sách public, cấu hình remote đúng URL. Nhiệm vụ chuẩn hóa không tự tạo remote/commit/push. Nhóm nên bật branch protection và PR review nếu gói GitHub hỗ trợ.
+Trong pull request, mô tả mục tiêu, file đã sửa, lệnh kiểm thử và kết quả. Với thay đổi mô hình, ghi thêm dữ liệu, split, config và seed để người còn lại đối chiếu.
 
-PR ghi vấn đề, cách thay đổi hành vi, lệnh kiểm thử và dữ liệu cần có. Model PR ghi seed, split, config, nguồn metric; tách metric smoke khỏi research. Không đổi label/mapping để làm đẹp số. Review schema trước khi thay input/output pipeline.
-
-Không commit data/, results/, .env, key, danh sách learner, raw daotao hoặc checkpoint. Mỗi máy có virtual environment và secret riêng; dùng kênh dữ liệu được kiểm soát để trao đổi. Khi cần bug report, dùng fixture hư cấu hoặc thống kê không định danh, không dán raw payload.
-
-Nâng dependency: tạo nhánh, chạy smoke và checkpoint reproduction bằng artifact riêng, cập nhật requirements-tested.txt cùng evidence. Chọn giấy phép cho code nhóm chỉ sau khi hai tác giả và đơn vị liên quan đồng ý; không gỡ MIT notices của vendor.
+Dữ liệu gốc daotao.ai, bảng theo learner, khóa và checkpoint được giữ ngoài Git. Nếu cần chạy cùng dữ liệu hoặc xác minh checkpoint, nhóm trao đổi artifact riêng và ghi rõ bộ artifact tương ứng. Các kết quả tổng hợp trong repo có thể đọc trực tiếp mà không cần dữ liệu gốc.

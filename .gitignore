@@ -37,3 +37,28 @@ credentials*
 /kt_demo/DEMO_VALIDATION_REPORT.md
 .DS_Store
 Thumbs.db
+
+# Feature experiment data, checkpoints and local dependencies
+/feature_experiments/outputs/
+/feature_experiments/outputs_*/
+/feature_experiments/phase2/results/
+/feature_experiments/phase2/models/
+/feature_experiments/phase2/predictions/
+/feature_experiments/phase2/logs/
+/feature_experiments/phase2/runs/
+/feature_experiments/phase4/outputs/
+/feature_experiments/phase4/runs/
+/feature_experiments/phase4/.deps/
+/feature_experiments/phase5/outputs/
+/feature_experiments/phase5/runs/
+
+# Local dataset processing outputs
+/dataset_design/outputs/
+/dataset_design/.private/
+/dataset_design/ASSISTMENTS_FIELD_COMPARISON.csv
+/dataset_design/DAOTAO_FIELD_SELECTION.csv
+/dataset_design/REQUIRED_NEW_FIELDS.csv
+/dataset_design/TARGET_DATASET_SCHEMA.csv
+
+# Local historical experiment snapshot
+/ASSISTMENTS_RESEARCH_SNAPSHOT.tar.gz
